@@ -3,7 +3,7 @@ import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWith
 import { getFirestore, collection, doc, setDoc, getDoc, getDocs, query, orderBy, limit, where, updateDoc, increment, serverTimestamp, addDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
-const firebaseConfig={apiKey:"AIzaSyAG9QXlja89B5ezGWqbU9Ub_HMrSLkv6I",authDomain:"zonasocial.firebaseapp.com",projectId:"zonasocial",storageBucket:"zonasocial.firebasestorage.app",messagingSenderId:"359845440783",appId:"1:359845440783:web:3e633c6298fb916355627a",measurementId:"G-7821S6TL2H"};
+const firebaseConfig={apiKey:"AIzaSyAyA9Yrs7AVd6OR9hEnyGKhp-eP2lcfy2RGM",authDomain:"snippy-mobile.firebaseapp.com",projectId:"snippy-mobile",storageBucket:"snippy-mobile.firebasestorage.app",messagingSenderId:"1013609044042",appId:"1:1013609044042:web:5e67995bd386f55eddaeb3",measurementId:"G-72Z3NTNFCN"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
 const $=s=>document.querySelector(s);let currentUser=null,selectedFile=null,authMode="login",profileTarget=null,feedVideos=[];
 const toast=msg=>{const el=$("#toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2600)};
