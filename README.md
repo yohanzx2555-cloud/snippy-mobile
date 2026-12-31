@@ -1,58 +1,29 @@
-# Snippy Mobile
+# Snippy
 
-Rede social mobile-first de vídeos curtos, com autenticação e dados no Firebase.
+Aplicativo mobile-first de vídeos e fotos com publicação direta da galeria.
 
-## Firebase conectado
+## Como publicar
 
-Projeto: **redesocial1-1f089**.
+1. Abra o Snippy no navegador do celular.
+2. Toque no botão **+**.
+3. Escolha fotos e vídeos da galeria (até 12 arquivos).
+4. Escreva a legenda e toque em **Publicar no Snippy**.
 
-- Firebase Authentication: cadastro e login por e-mail/senha.
-- Cloud Firestore: perfis, feed, curtidas, comentários e relacionamentos de seguir.
-- **Firebase Storage removido do aplicativo.** Não existe importação nem chamada ao SDK de Storage.
-- Publicações guardam somente uma URL HTTPS pública de vídeo; os arquivos ficam hospedados no provedor externo.
+## Sem Firebase Storage
 
-## Configuração necessária no Firebase
+O aplicativo atual não importa Firebase nem usa Firebase Storage. Os arquivos são guardados no IndexedDB do navegador, no aparelho em que foram publicados. Não é necessário bucket, Blaze, Authentication ou Firestore para testar a experiência local.
 
-1. Abra https://console.firebase.google.com/project/redesocial1-1f089/overview
-2. Em Authentication > Sign-in method, habilite Email/Password.
-3. Em Authentication > Settings > Authorized domains, autorize `yohanzx2555-cloud.github.io`.
-4. Crie Cloud Firestore Standard com ID `(default)`.
-5. Em Firestore > Rules, publique exatamente o arquivo `firestore.rules` deste repositório.
-6. Não é necessário criar bucket, configurar Storage Rules ou habilitar Blaze para a versão atual do Snippy.
+**Limitação:** as publicações são locais e não aparecem para outras pessoas nem em outros dispositivos. Limpar os dados do navegador pode apagá-las. Uma rede social multiusuário com arquivos compartilhados precisa de um serviço remoto de mídia (Firebase Storage, Supabase Storage, Cloudinary, S3 ou servidor próprio). Firestore não substitui armazenamento de vídeos.
 
-## Publicar o site
+## Recursos
 
-Em GitHub > Settings > Pages, escolha **GitHub Actions** como fonte. O workflow em `.github/workflows/pages.yml` valida a sintaxe JavaScript e publica os arquivos estáticos da branch `main`.
+- Seleção de fotos e vídeos da galeria com múltiplos arquivos.
+- Pré-visualização e remoção antes de publicar.
+- Feed vertical em tela cheia.
+- Curtidas e comentários locais.
+- Compartilhamento via menu nativo, quando suportado.
+- Perfil local, edição de nome e pesquisa por legenda.
+- PWA com shell offline.
 
 Site: https://yohanzx2555-cloud.github.io/snippy-mobile/
-
-Acompanhe as execuções: https://github.com/yohanzx2555-cloud/snippy-mobile/actions
-
-## Publicar um vídeo
-
-1. Hospede o arquivo em um serviço externo que permita reprodução pública por HTTPS.
-2. Copie a URL direta do arquivo com caminho terminado em `.mp4`, `.webm` ou `.mov`.
-3. No Snippy, abra **Criar**, cole o link, escreva uma legenda e publique.
-
-Links de páginas do YouTube, TikTok ou Instagram não são URLs diretas de arquivos de vídeo. O aplicativo valida o protocolo HTTPS e a extensão do caminho, mas a reprodução também depende das permissões, CORS e suporte a vídeo do provedor externo.
-
-## Recursos implementados no cliente
-
-- Cadastro e login por e-mail/senha.
-- Criação e leitura de perfis.
-- Feed cronológico de vídeos por URL.
-- Curtir e descurtir.
-- Comentários.
-- Pesquisa básica de perfis.
-- Seguir e deixar de seguir.
-- Edição de bio e logout.
-- Layout responsivo para celular e desktop.
-
-## Limitações e validação
-
-- O Snippy não hospeda nem envia arquivos de vídeo. O serviço externo controla disponibilidade, velocidade e remoção dos arquivos.
-- A pesquisa atual carrega até 100 perfis para filtrar no navegador; não é busca escalável para grandes comunidades.
-- Não há mensagens privadas, notificações push, moderação, denúncias, recomendação algorítmica nem painel administrativo.
-- As regras no arquivo precisam ser publicadas no Console do Firebase; commits no GitHub não as implantam automaticamente.
-- Antes de divulgar publicamente, teste cadastro, login, feed, comentários, curtidas e seguir com contas reais e verifique as regras com o Firebase Emulator Suite.
-- Nunca publique chaves de conta de serviço ou credenciais administrativas. A configuração Web do Firebase é identificador público do projeto; proteja o uso com regras e App Check.
+Workflow: https://github.com/yohanzx2555-cloud/snippy-mobile/actions
