@@ -6,10 +6,8 @@ const firebaseConfig = {
   apiKey: "AIzaSyBiJS7EqU-CkQTtfpYc088e99tEP4upGXM",
   authDomain: "redesocial1-1f089.firebaseapp.com",
   projectId: "redesocial1-1f089",
-  storageBucket: "redesocial1-1f089.firebasestorage.app",
   messagingSenderId: "8288086339",
   appId: "1:8288086339:web:1248b2bd61137284dc67f6",
-  measurementId: "G-FNC8WE7RC1"
 };
 
 const app = initializeApp(firebaseConfig);
