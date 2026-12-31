@@ -7,15 +7,23 @@ service cloud.firestore {
     }
 
     function validProfile(data) {
-      return data.displayName is string
-        && data.displayName.size() >= 1
-        && data.displayName.size() <= 32
-        && data.username is string
-        && data.username.size() >= 1
-        && data.username.size() <= 20
-        && data.bio is string
-        && data.bio.size() <= 120
-        && data.photoURL is string;
+      return data.keys().hasOnly([
+        'uid', 'displayName', 'username', 'bio', 'photoURL',
+        'createdAt', 'followers', 'following'
+      ])
+      && data.uid is string
+      && data.displayName is string
+      && data.displayName.size() >= 1
+      && data.displayName.size() <= 32
+      && data.username is string
+      && data.username.size() >= 1
+      && data.username.size() <= 20
+      && data.bio is string
+      && data.bio.size() <= 120
+      && data.photoURL is string
+      && data.createdAt is timestamp
+      && data.followers is int
+      && data.following is int;
     }
 
     function validLikeToggle() {
@@ -43,13 +51,8 @@ service cloud.firestore {
 
       allow create: if signedIn()
         && request.auth.uid == userId
-        && request.resource.data.keys().hasOnly([
-          'uid', 'displayName', 'username', 'bio', 'photoURL',
-          'createdAt', 'followers', 'following'
-        ])
         && request.resource.data.uid == userId
         && validProfile(request.resource.data)
-        && request.resource.data.createdAt is timestamp
         && request.resource.data.followers == 0
         && request.resource.data.following == 0;
 
@@ -57,50 +60,41 @@ service cloud.firestore {
         && request.auth.uid == userId
         && request.resource.data.diff(resource.data).affectedKeys()
           .hasOnly(['displayName', 'username', 'bio', 'photoURL'])
-        && validProfile(request.resource.data);
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 1
+        && request.resource.data.displayName.size() <= 32
+        && request.resource.data.username is string
+        && request.resource.data.username.size() >= 1
+        && request.resource.data.username.size() <= 20
+        && request.resource.data.bio is string
+        && request.resource.data.bio.size() <= 120
+        && request.resource.data.photoURL is string;
 
       allow delete: if false;
-    }
 
-    match /users/{userId}/followers/{followerId} {
-      allow read: if signedIn();
-      allow create: if signedIn()
-        && request.auth.uid == followerId
-        && followerId != userId
-        && request.resource.data.keys().hasOnly(['uid', 'createdAt'])
-        && request.resource.data.uid == followerId
-        && request.resource.data.createdAt is timestamp;
-      allow delete: if signedIn() && request.auth.uid == followerId;
-      allow update: if false;
-    }
+      match /followers/{followerId} {
+        allow read: if signedIn();
+        allow create: if signedIn()
+          && request.auth.uid == followerId
+          && followerId != userId
+          && request.resource.data.keys().hasOnly(['uid', 'createdAt'])
+          && request.resource.data.uid == followerId
+          && request.resource.data.createdAt is timestamp;
+        allow delete: if signedIn() && request.auth.uid == followerId;
+        allow update: if false;
+      }
 
-    match /users/{userId}/following/{followingId} {
-      allow read: if signedIn();
-      allow create: if signedIn()
-        && request.auth.uid == userId
-        && followingId != userId
-        && request.resource.data.keys().hasOnly(['uid', 'createdAt'])
-        && request.resource.data.uid == followingId
-        && request.resource.data.createdAt is timestamp;
-      allow delete: if signedIn() && request.auth.uid == userId;
-      allow update: if false;
-    }
-
-    match /videos/{videoId}/comments/{commentId} {
-      allow read: if signedIn();
-      allow create: if signedIn()
-        && request.resource.data.keys().hasOnly([
-          'uid', 'username', 'text', 'createdAt'
-        ])
-        && request.resource.data.uid == request.auth.uid
-        && request.resource.data.username is string
-        && request.resource.data.text is string
-        && request.resource.data.text.size() >= 1
-        && request.resource.data.text.size() <= 500
-        && request.resource.data.createdAt is timestamp;
-      allow update: if false;
-      allow delete: if signedIn()
-        && resource.data.uid == request.auth.uid;
+      match /following/{followingId} {
+        allow read: if signedIn();
+        allow create: if signedIn()
+          && request.auth.uid == userId
+          && followingId != userId
+          && request.resource.data.keys().hasOnly(['uid', 'createdAt'])
+          && request.resource.data.uid == followingId
+          && request.resource.data.createdAt is timestamp;
+        allow delete: if signedIn() && request.auth.uid == userId;
+        allow update: if false;
+      }
     }
 
     match /videos/{videoId} {
@@ -108,17 +102,14 @@ service cloud.firestore {
 
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly([
-          'uid', 'username', 'displayName', 'videoURL', 'storagePath',
+          'uid', 'username', 'displayName', 'videoURL',
           'caption', 'likes', 'likedBy', 'createdAt'
         ])
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.username is string
         && request.resource.data.displayName is string
         && request.resource.data.videoURL is string
-        && request.resource.data.storagePath is string
-        && request.resource.data.storagePath.matches(
-          'videos/' + request.auth.uid + '/.*'
-        )
+        && request.resource.data.videoURL.matches('https://.*')
         && request.resource.data.caption is string
         && request.resource.data.caption.size() <= 180
         && request.resource.data.likes == 0
@@ -133,6 +124,23 @@ service cloud.firestore {
 
       allow delete: if signedIn()
         && resource.data.uid == request.auth.uid;
+
+      match /comments/{commentId} {
+        allow read: if signedIn();
+        allow create: if signedIn()
+          && request.resource.data.keys().hasOnly([
+            'uid', 'username', 'text', 'createdAt'
+          ])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.username is string
+          && request.resource.data.text is string
+          && request.resource.data.text.size() >= 1
+          && request.resource.data.text.size() <= 500
+          && request.resource.data.createdAt is timestamp;
+        allow update: if false;
+        allow delete: if signedIn()
+          && resource.data.uid == request.auth.uid;
+      }
     }
   }
 }
