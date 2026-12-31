@@ -8,7 +8,7 @@ Projeto: **redesocial1-1f089**.
 
 - Firebase Authentication: cadastro e login por e-mail/senha.
 - Cloud Firestore: perfis, publicações, feed e curtidas.
-- **Não utiliza Firebase Storage.** Para publicar, cole um link HTTPS direto e público de um arquivo de vídeo MP4, WebM ou MOV hospedado externamente.
+- **Não utiliza Firebase Storage.** Para publicar, cole um link HTTPS público direto cujo caminho termine em `.mp4`, `.webm` ou `.mov`, hospedado externamente.
 
 ## Configuração do Firebase
 
@@ -31,14 +31,14 @@ Acompanhe o deploy: https://github.com/yohanzx2555-cloud/snippy-mobile/actions
 
 1. Hospede o vídeo em um serviço que forneça URL pública direta para o arquivo.
 2. Copie o link HTTPS que termina em uma extensão de vídeo, por exemplo `.mp4`, `.webm` ou `.mov`.
-3. No Snippy, abra Criar, cole o link, escreva uma legenda e publique.
+3. No Snippy, abra Criar, cole o link, escreva uma legenda e publique. O aplicativo valida HTTPS e a extensão do arquivo, mas não consegue verificar o conteúdo remoto quando o servidor bloqueia requisições externas.
 
 Links de páginas comuns do YouTube, TikTok e Instagram não são links diretos de arquivo e não são reproduzidos pelo player HTML do aplicativo. O serviço externo precisa permitir acesso público ao arquivo de vídeo.
 
 ## Limitações
 
-- O Snippy não armazena nem faz upload dos arquivos de vídeo; o arquivo permanece no serviço externo.
+- O Snippy não armazena nem faz upload dos arquivos de vídeo; o arquivo permanece no serviço externo. O player depende de o provedor permitir reprodução pública por HTTPS.
 - A disponibilidade, velocidade, permissões e remoção dos vídeos dependem do provedor externo.
-- Comentários e seguir ainda não estão implementados nesta versão.
+- Comentários e seguir usuários usam subcoleções protegidas do Firestore. As regras atualizadas em `firestore.rules` precisam estar publicadas no projeto Firebase.
 - A chave de configuração Web do Firebase identifica o projeto e não é uma credencial administrativa. Nunca publique service-account keys.
 - Teste cadastro, login, feed e curtidas com contas reais antes de divulgar o aplicativo.
