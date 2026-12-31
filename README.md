@@ -11,12 +11,12 @@ Rede social de vídeos curtos com interface mobile-first, feita para funcionar b
 - Curtidas e navegação inferior adaptada a telas pequenas.
 
 ## Firebase
-O projeto usa o Firebase web config do projeto `zonasocial` já fornecido pelo proprietário. A configuração web é pública por natureza; nunca coloque chaves privadas de service account no navegador.
+O projeto usa o Firebase web config do projeto `snippy-mobile` já fornecido pelo proprietário. A configuração web é pública por natureza; nunca coloque chaves privadas de service account no navegador.
 
-No [Firebase Console](https://console.firebase.google.com/project/zonasocial/overview):
+No [Firebase Console](https://console.firebase.google.com/project/snippy-mobile/overview):
 1. Ative Authentication > Sign-in method > Email/Password.
 2. Crie/ative o Cloud Firestore.
-3. Ative Firebase Storage e confirme o bucket `zonasocial.firebasestorage.app`.
+3. Ative Firebase Storage e confirme o bucket `snippy-mobile.firebasestorage.app`.
 4. Publique os arquivos `firestore.rules` e `storage.rules` nas respectivas áreas de regras.
 
 ## Publicação no GitHub Pages
