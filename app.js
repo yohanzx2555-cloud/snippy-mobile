@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, collection, doc, setDoc, getDoc, getDocs, query, orderBy, limit, where, updateDoc, increment, serverTimestamp, addDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFirestore, collection, doc, setDoc, getDoc, getDocs, query, orderBy, limit, where, updateDoc, increment, serverTimestamp, addDoc, deleteDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig={apiKey:"AIzaSyBiJS7EqU-CkQTtfpYc088e99tEP4upGXM",authDomain:"redesocial1-1f089.firebaseapp.com",projectId:"redesocial1-1f089",storageBucket:"redesocial1-1f089.firebasestorage.app",messagingSenderId:"8288086339",appId:"1:8288086339:web:1248b2bd61137284dc67f6",measurementId:"G-FNC8WE7RC1"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
@@ -50,12 +50,13 @@ async function showProfile(uid){const box=$("#profile-content");if(!uid){box.inn
   const button=$("#follow-btn");button.disabled=true;
   try{
     const existing=await getDoc(followingRef);
+    const batch=writeBatch(db);
     if(existing.exists()){
-      await deleteDoc(followingRef);await deleteDoc(followerRef);toast("Você deixou de seguir este perfil.");
+      batch.delete(followingRef);batch.delete(followerRef);await batch.commit();toast("Você deixou de seguir este perfil.");
     }else{
-      const data={uid:currentUser.uid,createdAt:serverTimestamp()};
-      await setDoc(followingRef,{uid,createdAt:serverTimestamp()});
-      await setDoc(followerRef,data);toast("Agora você está seguindo este perfil.");
+      batch.set(followingRef,{uid,createdAt:serverTimestamp()});
+      batch.set(followerRef,{uid:currentUser.uid,createdAt:serverTimestamp()});
+      await batch.commit();toast("Agora você está seguindo este perfil.");
     }
     await showProfile(uid);
   }catch(e){console.error(e);toast("Não foi possível atualizar o seguimento. Confira as regras do Firestore.");}
