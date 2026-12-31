@@ -1,1 +1,57 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090909"><meta name="description" content="Snippy — compartilhe seus momentos."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./styles.css"><title>Snippy</title></head><body><div class="app"><header class="topbar"><a class="brand" href="#" data-view="feed"><b>S</b> snippy</a><button class="profile-shortcut" data-view="profile">S</button></header><main><section id="feed-screen" class="screen active"><div class="tabs"><button class="active" data-feed="for-you">Para você</button><button data-feed="following">Seguindo</button></div><div id="feed" class="feed"><div class="welcome"><b class="hero-logo">S</b><h1>Seu próximo momento começa aqui.</h1><p>Publique fotos e vídeos diretamente da galeria do seu celular.</p><button class="pink" data-view="create">＋ Publicar da galeria</button></div></div></section><section id="create-screen" class="screen page"><span class="eyebrow">CRIE E COMPARTILHE</span><h1>Nova publicação</h1><p>Escolha fotos ou vídeos do seu aparelho. Até 12 arquivos por publicação.</p><button class="picker" id="choose"><span>▧</span><b>Escolher da galeria</b><small>Fotos e vídeos</small></button><input id="files" type="file" accept="image/*,video/*" multiple hidden><div id="preview" class="preview"></div><label class="caption">Legenda<textarea id="caption" maxlength="220" placeholder="Escreva uma legenda..."></textarea></label><button class="pink full" id="publish" disabled>Publicar no Snippy</button><p class="notice">Arquivos salvos somente neste aparelho. Não é enviado nada ao Firebase.</p></section><section id="search-screen" class="screen page"><span class="eyebrow">EXPLORE O SNIPPY</span><h1>Descobrir</h1><input id="search" class="search" placeholder="Pesquisar legendas"><div id="results"></div></section><section id="profile-screen" class="screen page"><div class="cover"></div><div class="profile-avatar">S</div><h2 id="profile-name">Você</h2><p class="handle">@snippy_local</p><div class="stats"><strong id="post-count">0<small> publicações</small></strong><strong id="like-count">0<small> curtidas</small></strong></div><button class="outline" id="edit-name">Editar nome</button><div id="grid" class="grid"></div></section></main><nav class="bottom"><button class="nav active" data-view="feed"><span>⌂</span><small>Início</small></button><button class="nav" data-view="search"><span>⌕</span><small>Descobrir</small></button><button class="plus" data-view="create">＋</button><button class="nav" data-view="profile"><span>◉</span><small>Eu</small></button></nav></div><div id="toast" class="toast"></div><script type="module" src="./app.js"></script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090c">
+<meta name="description" content="Snippy — seus momentos, do seu jeito.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+<title>Snippy — momentos em movimento</title>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+<a class="wordmark" href="#" data-view="feed" aria-label="Snippy início"><span class="brand-symbol">s</span><span>snippy</span><i></i></a>
+<div class="top-actions"><button class="icon-button" id="top-search" aria-label="Pesquisar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg></button><button class="avatar-button" data-view="profile" aria-label="Abrir perfil"><span id="mini-avatar">S</span></button></div>
+</header>
+<main>
+<section id="feed-screen" class="screen active">
+<div class="feed-head"><div><span class="eyebrow">SEU ESPAÇO CRIATIVO</span><h1>Descubra <em>momentos.</em></h1></div><button class="round-create" data-view="create" aria-label="Criar publicação">＋</button></div>
+<div class="feed-tabs"><button class="feed-tab active" data-feed="for-you">Para você</button><button class="feed-tab" data-feed="following">Seguindo</button></div>
+<div id="feed" class="feed-list"></div>
+</section>
+<section id="create-screen" class="screen page-screen">
+<div class="page-heading"><button class="back-button" data-view="feed" aria-label="Voltar">‹</button><div><span class="eyebrow">COMPARTILHE O AGORA</span><h1>Criar publicação</h1></div></div>
+<div class="create-card">
+<button class="dropzone" id="choose"><span class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 16v4h16v-4"/></svg></span><strong>Escolha da sua galeria</strong><span>Fotos e vídeos • até 12 arquivos</span><small>Toque para selecionar no aparelho</small></button>
+<input id="files" type="file" accept="image/*,video/*" multiple hidden>
+<div id="preview" class="preview-grid"></div>
+<label class="field-label" for="caption">Conte a sua história</label><textarea id="caption" maxlength="220" placeholder="O que está acontecendo? ✨"></textarea>
+<div class="composer-footer"><span id="char-count">0/220</span><button class="publish-button" id="publish" disabled>Publicar <span>↗</span></button></div>
+<p class="privacy-note"><span>◈</span> Seu conteúdo fica salvo neste aparelho. Não usa Firebase Storage.</p>
+</div>
+</section>
+<section id="search-screen" class="screen page-screen">
+<div class="page-heading"><div><span class="eyebrow">EXPLORE ALGO NOVO</span><h1>Descobrir</h1></div></div>
+<div class="search-field"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="search" placeholder="Pesquisar publicações..." autocomplete="off"></div><div id="results" class="search-results"><div class="empty-search"><span>⌕</span><p>Busque por palavras nas legendas das publicações salvas neste aparelho.</p></div></div>
+</section>
+<section id="profile-screen" class="screen page-screen">
+<div class="profile-hero"><div class="profile-glow"></div><div class="profile-avatar" id="profile-avatar">S</div><button class="edit-profile" id="edit-name">Editar perfil</button><h1 id="profile-name">Você</h1><p class="profile-handle">@snippy_local</p><div class="profile-stats"><div><strong id="post-count">0</strong><span>publicações</span></div><div><strong id="like-count">0</strong><span>curtidas</span></div></div></div>
+<div class="section-title"><h2>Suas publicações</h2><span id="grid-label">0 itens</span></div><div id="grid" class="profile-grid"></div>
+</section>
+</main>
+<nav class="bottom-nav" aria-label="Navegação principal">
+<button class="nav-item active" data-view="feed"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></button>
+<button class="nav-item" data-view="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><span>Descobrir</span></button>
+<button class="nav-create" data-view="create" aria-label="Criar publicação"><span>＋</span></button>
+<button class="nav-item" data-view="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Perfil</span></button>
+</nav>
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="./app.js"></script>
+</div>
+</body></html>
