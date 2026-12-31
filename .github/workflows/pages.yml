@@ -8,19 +8,29 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: snippy-pages
   cancel-in-progress: true
 jobs:
   deploy:
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Prepare static site
+        run: |
+          test -f index.html
+          test -f app.js
+          test -f styles.css
+          mkdir -p public
+          cp index.html app.js styles.css public/
+          cp -r .nojekyll public/.nojekyll
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          path: .
-      - id: deployment
+          path: public
+      - name: Deploy to GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@v4
